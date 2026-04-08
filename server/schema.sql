@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS users (
+  id SERIAL PRIMARY KEY,
+  email VARCHAR(255) UNIQUE NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  name VARCHAR(100),
+  company VARCHAR(100),
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS products (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER REFERENCES users(id),
+  article_no VARCHAR(50),
+  name VARCHAR(255) NOT NULL,
+  in_price DECIMAL(12,2) DEFAULT 0,
+  price DECIMAL(12,2) DEFAULT 0,
+  unit VARCHAR(50) DEFAULT '',
+  in_stock DECIMAL(12,2) DEFAULT 0,
+  description TEXT DEFAULT '',
+  created_at TIMESTAMP DEFAULT NOW(),
+  updated_at TIMESTAMP DEFAULT NOW()
+);
