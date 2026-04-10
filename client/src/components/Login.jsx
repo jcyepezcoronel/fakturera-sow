@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import HamburgerMenu from './HamburgerMenu'
 import './Login.css'
 
 function Login() {
@@ -12,6 +13,7 @@ function Login() {
   })
   const [error, setError] = useState('')
   const [emailError, setEmailError] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   const [t, setT] = useState({})
 
   // fetch translations
@@ -110,12 +112,18 @@ function Login() {
 
       {/* Mobile header */}
       <div className="mobile-header">
-        <button className="hamburger">&#9776;</button>
+        <button className="hamburger" onClick={() => setMenuOpen(true)}>&#9776;</button>
         <button className="lang-switcher" onClick={toggleLang}>
           {nextLangLabel}
           <img src={nextFlagUrl} alt="flag" />
         </button>
       </div>
+
+      <HamburgerMenu
+        isOpen={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        items={navItems}
+      />
 
       {/* Login card */}
       <div className="login-card">
