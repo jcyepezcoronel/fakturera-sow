@@ -5,16 +5,15 @@ const SECRET = process.env.JWT_SECRET || 'dev-secret'
 function authMiddleware(req, res, next) {
   const header = req.headers.authorization
   if (!header) {
-    return res.status(401).json({ error: 'No token provided' })
+    return res.status(401).json({ error: 'No token' })
   }
 
   const token = header.split(' ')[1]
   try {
-    const decoded = jwt.verify(token, SECRET)
-    req.user = decoded
+    req.user = jwt.verify(token, SECRET)
     next()
   } catch (err) {
-    return res.status(401).json({ error: 'Invalid token' })
+    res.status(401).json({ error: 'Invalid token' })
   }
 }
 

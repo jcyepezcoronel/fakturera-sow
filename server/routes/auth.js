@@ -47,20 +47,15 @@ router.post('/login', async (req, res) => {
 
 // get current user
 router.get('/me', auth, async (req, res) => {
-  try {
-    const result = await pool.query(
-      'SELECT id, email, name, company FROM users WHERE id = $1',
-      [req.user.id]
-    )
-    const user = result.rows[0]
-    if (!user) {
-      return res.status(404).json({ error: 'User not found' })
-    }
-    res.json(user)
-  } catch (err) {
-    console.error(err)
-    res.status(500).json({ error: 'Server error' })
+  const result = await pool.query(
+    'SELECT id, email, name, company FROM users WHERE id = $1',
+    [req.user.id]
+  )
+  const user = result.rows[0]
+  if (!user) {
+    return res.status(404).json({ error: 'User not found' })
   }
+  res.json(user)
 })
 
 module.exports = router

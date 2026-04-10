@@ -4,6 +4,7 @@ require('dotenv').config()
 
 const authRoutes = require('./routes/auth')
 const translationsRoutes = require('./routes/translations')
+const productsRoutes = require('./routes/products')
 
 const app = express()
 const PORT = process.env.PORT || 3001
@@ -18,6 +19,7 @@ app.get('/api/health', (req, res) => {
 
 app.use('/api/auth', authRoutes)
 app.use('/api/translations', translationsRoutes)
+app.use('/api/products', productsRoutes)
 
 app.listen(PORT, () => {
   console.log('server running on port ' + PORT)

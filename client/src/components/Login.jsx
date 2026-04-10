@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import HamburgerMenu from './HamburgerMenu'
 import './Login.css'
 
+const validateEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+
 function Login() {
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
@@ -11,12 +13,10 @@ function Login() {
   const [lang, setLang] = useState(() => {
     return localStorage.getItem('lang') || 'en'
   })
-  const [error, setError] = useState('')
-  const [emailError, setEmailError] = useState(false)
+  const [formError, setFormError] = useState({ field: null, message: '' })
   const [menuOpen, setMenuOpen] = useState(false)
   const [t, setT] = useState({})
 
-  // fetch translations
   useEffect(() => {
     fetch(`/api/translations?lang=${lang}`)
       .then(res => res.json())
@@ -32,19 +32,16 @@ function Login() {
     setLang(lang === 'en' ? 'sv' : 'en')
   }
 
-  const validateEmail = (email) => {
-    return email.includes('@') && email.includes('.')
-  }
-
   const handleSubmit = async (e) => {
     e.preventDefault()
-    setError('')
-    setEmailError(false)
+    setFormError({ field: null, message: '' })
 
     if (!validateEmail(email)) {
-      setEmailError(true)
+      setFormError({ field: 'email', message: t['login.email_validation'] })
       return
     }
+
+    console.log('logging in...')
 
     try {
       const res = await fetch('/api/auth/login', {
@@ -56,14 +53,14 @@ function Login() {
       const data = await res.json()
 
       if (!res.ok) {
-        setError(data.error || 'Login failed')
+        setFormError({ field: 'general', message: data.error || 'Login failed' })
         return
       }
 
       localStorage.setItem('token', data.token)
       navigate('/pricelist')
     } catch (err) {
-      setError('Something went wrong. Try again.')
+      setFormError({ field: 'general', message: 'Something went wrong. Try again.' })
     }
   }
 
@@ -77,11 +74,11 @@ function Login() {
     : 'https://storage.123fakturere.no/public/flags/GB.png'
 
   const navItems = [
-    { label: t['nav.home'] || 'Home', href: '#' },
-    { label: t['nav.order'] || 'Order', href: '#' },
-    { label: t['nav.customers'] || 'Our Customers', href: '#' },
-    { label: t['nav.about'] || 'About us', href: '#' },
-    { label: t['nav.contact'] || 'Contact Us', href: '#' },
+    { label: t['nav.home'], href: '#' },
+    { label: t['nav.order'], href: '#' },
+    { label: t['nav.customers'], href: '#' },
+    { label: t['nav.about'], href: '#' },
+    { label: t['nav.contact'], href: '#' },
   ]
 
   return (
@@ -110,7 +107,6 @@ function Login() {
         </div>
       </nav>
 
-      {/* Mobile header */}
       <div className="mobile-header">
         <button className="hamburger" onClick={() => setMenuOpen(true)}>&#9776;</button>
         <button className="lang-switcher" onClick={toggleLang}>
@@ -125,19 +121,18 @@ function Login() {
         items={navItems}
       />
 
-      {/* Login card */}
       <div className="login-card">
         <h2>{t['login.title'] || 'Log in'}</h2>
 
         <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label>{t['login.email_label'] || 'Enter your email address'}</label>
+            <label>{t['login.email_label']}</label>
             <div className="input-wrapper">
               <input
                 type="text"
-                placeholder={t['login.email_placeholder'] || 'Email address'}
+                placeholder={t['login.email_placeholder']}
                 value={email}
-                onChange={(e) => { setEmail(e.target.value); setEmailError(false); }}
+                onChange={(e) => { setEmail(e.target.value); setFormError({ field: null, message: '' }); }}
               />
               {email.length > 0 && (
                 <button
@@ -149,15 +144,15 @@ function Login() {
                 </button>
               )}
             </div>
-            {emailError && <span className="email-error">{t['login.email_validation'] || 'Please enter a valid email address'}</span>}
+            {formError.field === 'email' ? <span className="email-error">{formError.message}</span> : null}
           </div>
 
           <div className="form-group">
-            <label>{t['login.password_label'] || 'Enter your password'}</label>
+            <label>{t['login.password_label']}</label>
             <div className="input-wrapper">
               <input
                 type={showPassword ? 'text' : 'password'}
-                placeholder={t['login.password_placeholder'] || 'Password'}
+                placeholder={t['login.password_placeholder']}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
@@ -171,26 +166,25 @@ function Login() {
             </div>
           </div>
 
-          {error && <p className="login-error">{error}</p>}
+          {formError.field === 'general' && <p className="login-error">{formError.message}</p>}
 
           <button type="submit" className="login-btn">{t['login.submit'] || 'Log in'}</button>
         </form>
 
         <div className="login-links">
-          <a href="#">{t['login.register'] || 'Register'}</a>
-          <a href="#">{t['login.forgot_password'] || 'Forgotten password?'}</a>
+          <a href="#">{t['login.register']}</a>
+          <a href="#">{t['login.forgot_password']}</a>
         </div>
       </div>
 
-      {/* Footer */}
       <footer className="login-footer">
-        <div className="footer-brand">{t['footer.brand'] || '123 Fakturera'}</div>
+        <div className="footer-brand">{t['footer.brand']}</div>
         <div className="footer-links">
-          <a href="#">{t['nav.home'] || 'Home'}</a>
-          <a href="#">{t['nav.order'] || 'Order'}</a>
-          <a href="#">{t['nav.contact'] || 'Contact Us'}</a>
+          <a href="#">{t['nav.home']}</a>
+          <a href="#">{t['nav.order']}</a>
+          <a href="#">{t['nav.contact']}</a>
         </div>
-        <div className="footer-copyright">{t['footer.copyright'] || '© Lättfaktura, CRO no. 638137, 2025. All rights reserved.'}</div>
+        <div className="footer-copyright">{t['footer.copyright']}</div>
       </footer>
     </div>
   )

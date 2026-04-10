@@ -6,7 +6,6 @@
   position: relative;
 }
 
-/* Nav */
 .login-nav {
   position: fixed;
   top: 0;
@@ -24,7 +23,6 @@
   width: 35px;
   height: auto;
 }
-
 .nav-links {
   display: flex;
   align-items: center;
@@ -58,7 +56,6 @@
   height: auto;
 }
 
-/* Mobile header */
 .mobile-header {
   display: none;
   justify-content: space-between;
@@ -79,10 +76,9 @@
   cursor: pointer;
 }
 
-/* Login card */
 .login-card {
   background: white;
-  border-radius: 12px;
+  border-radius: 11px;
   padding: 40px;
   max-width: 400px;
   width: 90%;
@@ -103,7 +99,6 @@
 .form-group {
   margin-bottom: 18px;
 }
-
 .form-group label {
   display: block;
   font-size: 14px;
@@ -153,7 +148,6 @@
   margin-top: 4px;
   display: block;
 }
-
 .login-error {
   color: red;
   font-size: 13px;
@@ -189,12 +183,10 @@
   text-decoration: none;
   font-size: 13px;
 }
-
 .login-links a:hover {
   text-decoration: underline;
 }
 
-/* Footer */
 .login-footer {
   position: relative;
   margin-top: auto;
@@ -204,6 +196,7 @@
   justify-content: space-between;
   align-items: flex-end;
   color: white;
+  font-family: inherit;
   flex-wrap: wrap;
 }
 
