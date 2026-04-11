@@ -83,9 +83,7 @@ function Pricelist() {
       })
     })
       .then(res => res.json())
-      .then(data => {
-        console.log('saved', data)
-      })
+      .then(() => {})
       .catch(err => console.error('save failed', err))
   }
 
