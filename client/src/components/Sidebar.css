@@ -1,0 +1,88 @@
+.sidebar {
+  width: 220px;
+  background: white;
+  min-height: 100vh;
+  border-right: 1px solid #e0e0e0;
+  padding: 20px 0;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 10;
+}
+
+.sidebar-user {
+  text-align: center;
+  padding: 0 15px 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.user-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #42A5F5;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: bold;
+  margin: 0 auto 10px;
+}
+
+.user-company {
+  font-size: 12px;
+  color: #888;
+}
+
+.user-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.menu-label {
+  font-size: 12px;
+  color: #999;
+  padding: 15px 20px 5px;
+  text-transform: uppercase;
+}
+
+.menu-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-item {
+  padding: 10px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #333;
+}
+
+.menu-item:hover {
+  background: #f5f5f5;
+}
+
+.menu-item.active {
+  position: relative;
+}
+
+.menu-item.active::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: #4CAF50;
+  border-radius: 50%;
+  position: absolute;
+  left: 6px;
+}
+
+.menu-item.disabled {
+  color: #bbb;
+  cursor: default;
+  pointer-events: none;
+}
