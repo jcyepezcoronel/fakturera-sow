@@ -8,6 +8,7 @@ function Pricelist() {
   const [lang, setLang] = useState(() => localStorage.getItem('lang') || 'en')
   const [user, setUser] = useState(null)
   const [t, setT] = useState({})
+  const [openMenu, setOpenMenu] = useState(null)
 
   const token = localStorage.getItem('token')
 
@@ -240,7 +241,15 @@ function Pricelist() {
                 onChange={e => handleFieldChange(i, 'description', e.target.value)}
                 onBlur={() => handleBlurSave(i)}
               />
-              <button className="dots-btn col-actions" onClick={(e) => { e.stopPropagation(); handleDelete(i); }}>...</button>
+              <div className="dots-wrapper col-actions">
+                <button className="dots-btn" onClick={(e) => { e.stopPropagation(); setOpenMenu(openMenu === i ? null : i); }}>...</button>
+                {openMenu === i && (
+                  <div className="dots-menu">
+                    <button onClick={(e) => { e.stopPropagation(); setOpenMenu(null); setActiveRow(i); }}>Edit</button>
+                    <button onClick={(e) => { e.stopPropagation(); setOpenMenu(null); handleDelete(i); }}>Delete</button>
+                  </div>
+                )}
+              </div>
             </div>
           ))}
         </div>
