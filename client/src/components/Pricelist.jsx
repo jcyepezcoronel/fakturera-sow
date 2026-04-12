@@ -100,8 +100,8 @@ function Pricelist() {
     })
       .then(res => res.json())
       .then(newProduct => {
-        setProducts([...products, newProduct])
-        setActiveRow(products.length)
+        setProducts([newProduct, ...products])
+        setActiveRow(0)
       })
       .catch(err => console.error('create failed', err))
   }

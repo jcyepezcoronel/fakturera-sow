@@ -7,7 +7,7 @@ const router = express.Router()
 // get all products
 router.get('/', auth, async (req, res) => {
   try {
-    const result = await pool.query('SELECT * FROM products ORDER BY id')
+    const result = await pool.query('SELECT * FROM products ORDER BY created_at DESC')
     res.json({ products: result.rows })
   } catch (err) {
     console.error('Failed to fetch products:', err)
