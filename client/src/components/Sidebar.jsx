@@ -1,22 +1,22 @@
 import './Sidebar.css'
 
-function Sidebar({ user, onLogout }) {
+function Sidebar({ user, onLogout, t }) {
   const initials = user && user.name
     ? user.name.split(' ').map(n => n[0]).join('').toUpperCase()
     : '??'
 
   const menuItems = [
-    { label: 'Invoices', icon: '📄' },
-    { label: 'Customers', icon: '👤' },
-    { label: 'My Business', icon: '🏢' },
-    { label: 'Invoice Journal', icon: '📒' },
-    { label: 'Price List', icon: '💰', active: true },
-    { label: 'Multiple Invoicing', icon: '📋' },
-    { label: 'Unpaid Invoices', icon: '⚠' },
-    { label: 'Offer', icon: '✉' },
-    { label: 'Inventory Control', icon: '📦', disabled: true },
-    { label: 'Member Invoicing', icon: '👥', disabled: true },
-    { label: 'Import/Export', icon: '↔' },
+    { label: t['menu.invoices'] || 'Invoices', icon: '📄' },
+    { label: t['menu.customers'] || 'Customers', icon: '👤' },
+    { label: t['menu.my_business'] || 'My Business', icon: '🏢' },
+    { label: t['menu.invoice_journal'] || 'Invoice Journal', icon: '📒' },
+    { label: t['menu.price_list'] || 'Price List', icon: '💰', active: true },
+    { label: t['menu.multiple_invoicing'] || 'Multiple Invoicing', icon: '📋' },
+    { label: t['menu.unpaid_invoices'] || 'Unpaid Invoices', icon: '⚠' },
+    { label: t['menu.offer'] || 'Offer', icon: '✉' },
+    { label: t['menu.inventory_control'] || 'Inventory Control', icon: '📦', disabled: true },
+    { label: t['menu.member_invoicing'] || 'Member Invoicing', icon: '👥', disabled: true },
+    { label: t['menu.import_export'] || 'Import/Export', icon: '↔' },
   ]
 
   return (
@@ -46,7 +46,7 @@ function Sidebar({ user, onLogout }) {
         ))}
         <li className="menu-item" onClick={onLogout}>
           <span>🚪</span>
-          <span>Log out</span>
+          <span>{t['menu.logout'] || 'Log out'}</span>
         </li>
       </ul>
     </div>

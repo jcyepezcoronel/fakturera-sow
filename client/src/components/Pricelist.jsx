@@ -7,19 +7,18 @@ function Pricelist() {
   const [activeRow, setActiveRow] = useState(null)
   const [lang, setLang] = useState(() => localStorage.getItem('lang') || 'en')
   const [user, setUser] = useState(null)
-  // const [searchTerm, setSearchTerm] = useState('')
+  const [t, setT] = useState({})
+
+  const token = localStorage.getItem('token')
 
   useEffect(() => {
-    const token = localStorage.getItem('token')
     if (!token) {
       window.location.href = '/login'
       return
     }
 
     fetch('/api/products', {
-      headers: {
-        'Authorization': 'Bearer ' + localStorage.getItem('token')
-      }
+      headers: { 'Authorization': 'Bearer ' + token }
     })
       .then(res => {
         if (res.status === 401) {
@@ -29,22 +28,25 @@ function Pricelist() {
         return res.json()
       })
       .then(data => {
-        if (data && data.products) {
-          setProducts(data.products)
-        }
+        if (data && data.products) setProducts(data.products)
       })
       .catch(err => console.error('fetch products failed', err))
 
-    // fetch user info
     fetch('/api/auth/me', {
-      headers: {
-        'Authorization': 'Bearer ' + localStorage.getItem('token')
-      }
+      headers: { 'Authorization': 'Bearer ' + token }
     })
       .then(res => res.json())
       .then(data => setUser(data))
       .catch(err => console.error('fetch user failed', err))
   }, [])
+
+  // fetch translations
+  useEffect(() => {
+    fetch(`/api/translations?lang=${lang}`)
+      .then(res => res.json())
+      .then(data => setT(data))
+      .catch(err => console.error(err))
+  }, [lang])
 
   const toggleLang = () => {
     const next = lang === 'en' ? 'sv' : 'en'
@@ -70,7 +72,7 @@ function Pricelist() {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + localStorage.getItem('token')
+        'Authorization': 'Bearer ' + token
       },
       body: JSON.stringify({
         article_no: product.article_no,
@@ -83,8 +85,41 @@ function Pricelist() {
       })
     })
       .then(res => res.json())
-      .then(() => {})
       .catch(err => console.error('save failed', err))
+  }
+
+  const handleAddProduct = () => {
+    fetch('/api/products', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + token
+      },
+      body: JSON.stringify({ name: '', article_no: '', price: 0 })
+    })
+      .then(res => res.json())
+      .then(newProduct => {
+        setProducts([...products, newProduct])
+        setActiveRow(products.length)
+      })
+      .catch(err => console.error('create failed', err))
+  }
+
+  const handleDelete = (index) => {
+    const product = products[index]
+    if (!confirm('Delete this product?')) return
+    fetch('/api/products/' + product.id, {
+      method: 'DELETE',
+      headers: { 'Authorization': 'Bearer ' + token }
+    })
+      .then(res => {
+        if (res.ok) {
+          const updated = products.filter((_, i) => i !== index)
+          setProducts(updated)
+          setActiveRow(null)
+        }
+      })
+      .catch(err => console.error('delete failed', err))
   }
 
   const flagUrl = lang === 'en'
@@ -95,7 +130,7 @@ function Pricelist() {
 
   return (
     <div className="pricelist-wrapper">
-      <Sidebar user={user || {}} onLogout={handleLogout} />
+      <Sidebar user={user || {}} onLogout={handleLogout} t={t} />
 
       <div className="pricelist-page">
         <div className="pricelist-header">
@@ -112,36 +147,36 @@ function Pricelist() {
           <input
             className="search-input"
             type="text"
-            placeholder="Search Article No ..."
+            placeholder={t['pricelist.search_article'] || 'Search Article No ...'}
           />
           <input
             className="search-input"
             type="text"
-            placeholder="Search Product ..."
+            placeholder={t['pricelist.search_product'] || 'Search Product ...'}
           />
         </div>
 
         <div className="action-buttons">
-          <button className="action-btn add">
-            + New Product
+          <button className="action-btn add" onClick={handleAddProduct}>
+            + {t['pricelist.new_product'] || 'New Product'}
           </button>
           <button className="action-btn">
-            🖨 Print List
+            🖨 {t['pricelist.print_list'] || 'Print List'}
           </button>
           <button className="action-btn">
-            ⚙ Advanced
+            ⚙ {t['pricelist.advanced_mode'] || 'Advanced'}
           </button>
         </div>
 
         <div className="column-headers">
           <span className="col-arrow"></span>
-          <span className="col-article">Article No</span>
-          <span className="col-name">Product / Service</span>
-          <span className="col-inprice">In Price</span>
-          <span className="col-price">Price</span>
-          <span className="col-unit">Unit</span>
-          <span className="col-stock">In Stock</span>
-          <span className="col-desc">Description</span>
+          <span className="col-article">{t['pricelist.article_no'] || 'Article No.'}</span>
+          <span className="col-name">{t['pricelist.product_service'] || 'Product/Service'}</span>
+          <span className="col-inprice">{t['pricelist.in_price'] || 'In Price'}</span>
+          <span className="col-price">{t['pricelist.price'] || 'Price'}</span>
+          <span className="col-unit">{t['pricelist.unit'] || 'Unit'}</span>
+          <span className="col-stock">{t['pricelist.in_stock'] || 'In Stock'}</span>
+          <span className="col-desc">{t['pricelist.description'] || 'Description'}</span>
           <span className="col-actions"></span>
         </div>
 
@@ -205,7 +240,7 @@ function Pricelist() {
                 onChange={e => handleFieldChange(i, 'description', e.target.value)}
                 onBlur={() => handleBlurSave(i)}
               />
-              <button className="dots-btn col-actions">...</button>
+              <button className="dots-btn col-actions" onClick={(e) => { e.stopPropagation(); handleDelete(i); }}>...</button>
             </div>
           ))}
         </div>
