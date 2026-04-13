@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import HamburgerMenu from './HamburgerMenu'
+import { api } from '../api'
 import './Login.css'
 
 const validateEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
@@ -18,7 +19,7 @@ function Login() {
   const [t, setT] = useState({})
 
   useEffect(() => {
-    fetch(`/api/translations?lang=${lang}`)
+    fetch(api(`/api/translations?lang=${lang}`))
       .then(res => res.json())
       .then(data => setT(data))
       .catch(err => console.error('Failed to load translations', err))
@@ -44,7 +45,7 @@ function Login() {
     console.log('logging in...')
 
     try {
-      const res = await fetch('/api/auth/login', {
+      const res = await fetch(api('/api/auth/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),

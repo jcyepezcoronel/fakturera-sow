@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import Sidebar from './Sidebar'
+import { api } from '../api'
 import './Pricelist.css'
 
 function Pricelist() {
@@ -18,7 +19,7 @@ function Pricelist() {
       return
     }
 
-    fetch('/api/products', {
+    fetch(api('/api/products'), {
       headers: { 'Authorization': 'Bearer ' + token }
     })
       .then(res => {
@@ -33,7 +34,7 @@ function Pricelist() {
       })
       .catch(err => console.error('fetch products failed', err))
 
-    fetch('/api/auth/me', {
+    fetch(api('/api/auth/me'), {
       headers: { 'Authorization': 'Bearer ' + token }
     })
       .then(res => res.json())
@@ -43,7 +44,7 @@ function Pricelist() {
 
   // fetch translations
   useEffect(() => {
-    fetch(`/api/translations?lang=${lang}`)
+    fetch(api(`/api/translations?lang=${lang}`))
       .then(res => res.json())
       .then(data => setT(data))
       .catch(err => console.error(err))
@@ -69,7 +70,7 @@ function Pricelist() {
 
   const handleBlurSave = (index) => {
     const product = products[index]
-    fetch('/api/products/' + product.id, {
+    fetch(api('/api/products/' + product.id), {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -90,7 +91,7 @@ function Pricelist() {
   }
 
   const handleAddProduct = () => {
-    fetch('/api/products', {
+    fetch(api('/api/products'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -109,7 +110,7 @@ function Pricelist() {
   const handleDelete = (index) => {
     const product = products[index]
     if (!confirm('Delete this product?')) return
-    fetch('/api/products/' + product.id, {
+    fetch(api('/api/products/' + product.id), {
       method: 'DELETE',
       headers: { 'Authorization': 'Bearer ' + token }
     })
